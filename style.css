@@ -1,0 +1,104 @@
+/* ===== Body & Container ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f0f4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  text-align: center;
+}
+
+/* ===== Dropdown Menu ===== */
+.DropDown-menu {
+  position: relative;
+  width: 220px;
+  margin: 20px auto;
+}
+
+/* ===== Button ===== */
+.button {
+  width: 100%;
+  padding: 14px 16px;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.button:hover {
+  border-color: #aaa;
+  background: #f9f9f9;
+}
+
+/* Arrow Icon */
+.button::after {
+  content: "▾";
+  font-size: 14px;
+  color: #666;
+  transition: transform 0.3s ease;
+}
+
+.button.active::after {
+  transform: rotate(-180deg);
+}
+
+/* ===== Dropdown List ===== */
+.list {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  display: none;
+  z-index: 100;
+}
+
+.list.open {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+/* ===== List Items ===== */
+.list-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.list-item:hover {
+  background: #f5f5f5;
+  border-left: 4px solid #0077ff;
+}
+
+/* Selected item highlight */
+.list-item.selected {
+  background: #e9f3ff;
+  font-weight: 500;
+  border-left: 4px solid #0077ff;
+}
+
+/* ===== Fade animation ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
